@@ -41,7 +41,7 @@ Generators are a natural fit for streaming because real data also arrives one it
 ```python
 def generate_messages(count: int):
     for i in range(count):
-        yield i + 1   # produces one value, then pauses
+        yield i + 1  # produces one value, then pauses
 ```
 
 ## 2. Python Basics

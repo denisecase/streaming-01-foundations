@@ -9,7 +9,7 @@
 
 - Use **uv** for all environment, dependency, and run commands in this repo.
 - Do **not** recommend or use `pip install ...` as the primary workflow.
-- This repo targets **Python 3.14**, pinned via uv.
+- This repo targets **Python 3.15** (see .python-version).
 - Commands and guidance must work on Windows, macOS, and Linux.
 - If shell-specific commands are unavoidable, provide both:
   - PowerShell (Windows)
@@ -19,13 +19,15 @@
 
 - Install **uv** using the official method for your OS.
 - Keep uv current.
-- Pin Python 3.14 for this project using uv.
-- Sync dependencies (dev + docs) and upgrade.
+- Install the project's Python version using uv.
+- Sync dependencies (dev + docs).
 
 ```shell
 uv self update
-uv python pin 3.14
-uv sync --extra dev --extra docs --upgrade
+uv python install
+uv sync
+
+uvx prek install --force
 ```
 
 ## Common Tasks
@@ -45,7 +47,7 @@ Build documentation:
 uv run python -m zensical build
 ```
 
-## pre-commit
+## Git Hooks
 
-- pre-commit runs only on tracked / staged files.
+- prek runs the hooks in prek.toml on tracked / staged files.
 - Developers should `git add -A` files before expecting hooks to run.

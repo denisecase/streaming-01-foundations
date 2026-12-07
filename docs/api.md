@@ -1,7 +1,6 @@
 # API Reference
 
-This page is auto-generated from Python docstrings.
+Generated from the docstrings in **src/**.
+Clear docstrings make this page useful.
 
-::: streaming.producer_case
-
-::: streaming.consumer_case
+::: streaming
