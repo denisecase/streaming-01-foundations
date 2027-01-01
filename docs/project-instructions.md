@@ -55,24 +55,14 @@ Confirm the script still runs successfully after your change.
 
 ## Implement a Custom Project (Using These Techniques)
 
-Copy the consumer file:
+Change the consumer file to make it your own:
 
 ```text
 src/streaming/consumer.py
 ```
 
-Rename your copy:
-
-```text
-src/streaming/consumer_yourname.py
-```
-
-Use your name or any professional alias, in lowercase with underscores.
-For full credit, include it in the name of each code file you create.
-
 Then:
 
-- Add the command you use to run your file to the README.md
 - Share your observations about this example project.
 
 ## Key Skill Focus
@@ -93,7 +83,7 @@ Verify key files:
 
 - README.md
 - docs/ (source and hosted on GitHub Pages)
-- src/ (your renamed script)
+- src/ (your modified script)
 
 Ensure your project clearly demonstrates:
 
