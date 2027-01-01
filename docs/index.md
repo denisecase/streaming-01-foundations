@@ -5,6 +5,31 @@ Use the navigation to explore module-specific materials.
 
 ## Professional Workflow
 
-Follow the [**EPIC Workflows**](https://applied-python.github.io/epic/)
+Follow the [**EPIC Workflows**](https://professional-analytics.github.io/epic/)
 to get a project like this running on your machine and make it yours.
-For Kafka tasks, use the [**Kafka guide**](https://applied-python.github.io/kafka/).
+For Kafka tasks, use the [**Kafka guide**](https://professional-analytics.github.io/kafka/).
+
+## Perform Initial Technical Modification
+
+Be specific.
+Plan an experiment and use the sections below to communicate it.
+This is a small change to see if we can change something
+mostly safe and still keep the application running:
+
+### Changed
+
+Replace this with a description of what you changed.
+
+### Why
+
+Replace this with a description of why you chose that.
+
+### Predicted
+
+Replace this with a description of what you expected would happen.
+
+### What Happened
+
+Replace this with a description of what you observed after making the change.
+Did it match your prediction?
+Briefly explain.

@@ -1,53 +1,51 @@
-# ./AGENTS.md
+# .\AGENTS.md (ALL-PY-REPOS)
+
+<!--
+REQ: To keep local changes, add CUSTOM to the line above.
+     pup-up will then skip updates to this file.
+-->
 
 ## WHY
 
-- This repo uses a uniform, reproducible workflow based on **uv** and **pyproject.toml**.
-- These instructions exist to prevent tool drift (e.g., pip) and OS mismatch.
+This repository uses a uniform, reproducible Python workflow
+based on `uv` and `pyproject.toml`.
 
-## Requirements
+These instructions exist to prevent tool drift, especially accidental use of
+`pip` commands or OS-specific workflows.
 
-- Use **uv** for all environment, dependency, and run commands in this repo.
-- Do **not** recommend or use `pip install ...` as the primary workflow.
-- This repo targets **Python 3.15** (see .python-version).
-- Commands and guidance must work on Windows, macOS, and Linux.
-- If shell-specific commands are unavoidable, provide both:
-  - PowerShell (Windows)
-  - bash/zsh (macOS/Linux)
+## Python Workflow Requirements
 
-## Quickstart
+Use `uv` for Python environment, dependency, and run commands.
+Do not recommend or use `pip install` as the primary workflow.
+This repository targets a specific Python version pinned through `uv`.
+Use repository-defined dependency groups rather than inventing ad hoc install
+commands.
 
-- Install **uv** using the official method for your OS.
-- Keep uv current.
-- Install the project's Python version using uv.
-- Sync dependencies (dev + docs).
+## Common Commands
 
-```shell
-uv self update
-uv python install
-uv sync
+Read README.md for common commands and follow that approach.
 
-uvx prek install --force
-```
+## Python Style
 
-## Common Tasks
+Follow the repository Ruff configuration.
+Do not replace the configured lint policy with generic Ruff defaults.
+Do not suggest broad rule removals unless a specific rule is creating confirmed
+bad results for this repository.
 
-Run all commands via **uv**.
+## Personal Configuration for ChatGPT/Codex
 
-Lint / format:
+Codex supports a user-level AGENTS.md that applies across repositories.
 
-```shell
-uv run ruff format .
-uv run python -m ruff check .
-```
+Default locations:
 
-Build documentation:
+- Windows: `%USERPROFILE%\.codex\AGENTS.md`
+- macOS and Linux: `~/.codex/AGENTS.md`
+
+Open this file for editing in VS Code from PowerShell, Bash, or Zsh:
 
 ```shell
-uv run python -m zensical build
+code "$HOME/.codex/AGENTS.md"
 ```
 
-## Git Hooks
-
-- prek runs the hooks in prek.toml on tracked / staged files.
-- Developers should `git add -A` files before expecting hooks to run.
+This personal file is stored outside project repositories and is not
+shared with other contributors.

@@ -1,6 +1,6 @@
 # Project Instructions
 
-Use with the [EPIC Workflows](https://applied-python.github.io/epic/).
+Use with the [EPIC Workflows](https://professional-analytics.github.io/epic/).
 
 ## Topic
 
@@ -21,7 +21,7 @@ Review these files before making your changes:
 
 | File                             | Purpose                            |
 | -------------------------------- | ---------------------------------- |
-| `src/streaming/consumer_case.py` | Reads and processes local messages |
+| `src/streaming/consumer.py` | Reads and processes local messages |
 | `src/streaming/core/utils.py`    | Provides shared project helpers    |
 | `data/sales.csv`                 | Provides example input records     |
 
@@ -37,6 +37,12 @@ few changes (just authorship) throughout the course,
 unless you decide you want to work with a custom dataset
 (which is always optional, and never required).
 
+## Explore the Example Project
+
+Read the project and run it before making any changes.
+Look at the terminal output, the files in **data/output/**, and **project.log**.
+These results are your baseline for comparison.
+
 ## Perform a First Technical Modification
 
 Make a small technical change that does not break the script.
@@ -49,16 +55,20 @@ Confirm the script still runs successfully after your change.
 
 ## Implement a Custom Project (Using These Techniques)
 
-Copy the consumer case file:
+Copy the consumer file:
 
 ```text
-src/streaming/consumer_case.py
+src/streaming/consumer.py
 ```
 
 Rename your copy:
 
 ```text
 src/streaming/consumer_yourname.py
+```
+
+Use your name or any professional alias, in lowercase with underscores.
+For full credit, include it in the name of each code file you create.
 
 Then:
 

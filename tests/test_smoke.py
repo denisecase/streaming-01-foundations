@@ -9,8 +9,8 @@ OBS: You do not need to read or modify this file in Module 1.
 """
 
 
-def test_app_case_runs():
+def test_producer_runs():
     """Confirm the example module runs without error."""
-    from streaming.producer_case import main
+    from streaming.producer import main
 
     main()

@@ -1,6 +1,6 @@
 # streaming-01-foundations
 
-[![EPIC Workflows](https://img.shields.io/badge/EPIC--Workflows-epic-green)](https://applied-python.github.io/epic/)
+[![EPIC Workflows](https://img.shields.io/badge/EPIC--Workflows-epic-green)](https://professional-analytics.github.io/epic/)
 [![Python 3.15](https://img.shields.io/badge/python-3.15%2B-blue?logo=python)](./pyproject.toml)
 [![uv managed](https://img.shields.io/badge/uv-managed-DE5FE9)](https://docs.astral.sh/uv/)
 [![ty type checked](https://img.shields.io/badge/ty-type_checked-2F80ED)](https://docs.astral.sh/ty/)
@@ -22,8 +22,8 @@ We learn by doing.
 
 ## First, Get Ready
 
-Complete [Setup](https://applied-python.github.io/setup/)
-and [Install Kafka](https://applied-python.github.io/kafka/install-kafka/).
+Complete [Setup](https://professional-analytics.github.io/setup/)
+and [Set Up Kafka](https://professional-analytics.github.io/kafka-setup/set-up-kafka/).
 
 ## This Project
 
@@ -62,19 +62,72 @@ You'll work with just these areas:
 ## Explore This Project
 
 Follow the
-[E Workflow](https://applied-python.github.io/epic/)
+[E Workflow](https://professional-analytics.github.io/epic/)
 carefully.
-Use the [Kafka guide](https://applied-python.github.io/kafka/)
+Use the [Kafka guide](https://professional-analytics.github.io/kafka/)
 to start Kafka and manage the terminals.
 
 Why? Because getting a Python project running your
 machine requires many parts working together -
 and once it runs, it makes everything else possible.
 
+## Run the Project
+
+This project does not need Kafka to be running,
+but use four named terminals for practice.
+See [many terminals](https://professional-analytics.github.io/kafka/many-terminals/)
+for how to open and name them.
+
+1. **kafka** - [start Kafka](https://professional-analytics.github.io/kafka/start-kafka/) and keep it running
+2. **topics** - [create the topic](https://professional-analytics.github.io/kafka/create-topic/) named `streaming-01-foundations-case`
+3. **producer** - run the producer
+4. **consumer** - run the consumer
+
+On Windows, use **WSL** for **kafka** and **topics**,
+and **PowerShell** for **producer** and **consumer**.
+
+Copy `.env.example` to `.env`.
+The topic name must match the name in your `.env` file.
+
+In the **producer** terminal:
+
+```shell
+uv run python -m streaming.producer
+```
+
+In the **consumer** terminal:
+
+```shell
+uv run python -m streaming.consumer
+```
+
+The consumer finishes with:
+
+```text
+========================
+Consumer executed successfully!
+========================
+```
+
+A new file `project.log` will appear in the root project folder.
+Commit it with your work: it is evidence that your project ran successfully.
+The producer will stream messages to a new **data/output** file.
+The consumer will read and process message events from that file.
+
+If Kafka does not start, repeat
+[Set Up Kafka](https://professional-analytics.github.io/kafka-setup/set-up-kafka/)
+until starting up is reliable.
+To reset Kafka storage, see
+[Initialize Kafka Storage](https://professional-analytics.github.io/kafka-setup/set-up-kafka/#8-initialize-kafka-storage).
+To start fresh, see [manage topics](https://professional-analytics.github.io/kafka/manage-topics/)
+to delete the topic and recreate it.
+
+For a short list of commands, see [CONTRIBUTING.md](./CONTRIBUTING.md).
+
 ## Make It Yours
 
 To continue with the
-[EPIC Workflows](https://applied-python.github.io/epic/),
+[EPIC Workflows](https://professional-analytics.github.io/epic/),
 see [Project Instructions](docs/project-instructions.md)
 for a suggested technical modification and custom project ideas.
 
@@ -84,177 +137,6 @@ Challenges are expected.
 Sometimes instructions may not quite match your operating system.
 When issues occur, share screenshots, error messages, and details about what you tried.
 Working through issues is part of implementing professional projects.
-
-## Success
-
-After completing the E Workflow, you'll have your own GitHub project
-running with Kafka.
-
-Use four named terminals for practice:
-
-1. **kafka** - where kafka will run (if Win, use WSL)
-2. **topics** - manage topics (if Win, use WSL)
-3. **producer** - run the project and producer
-4. **consumer** - run the consumer
-
-After the producer and consumer run successfully, you should see:
-
-```shell
-========================
-Consumer executed successfully!
-========================
-```
-
-A new file `project.log` will appear in the root project folder and
-the producer will stream messages to a new **data/output** file.
-The consumer will read and process message events from that file.
-
-## Command Reference
-
-The commands below are used in the workflow guide above.
-They are provided here for convenience.
-
-Follow the guide for the **full instructions**.
-
-<details>
-<summary>Show command reference</summary>
-
-### In a machine terminal (open in your `Repos` folder)
-
-After you get a copy of this repo in your own GitHub account,
-open a machine terminal in your `Repos` folder:
-
-```shell
-# Replace username with YOUR GitHub username.
-git clone https://github.com/username/streaming-01-foundations
-
-cd streaming-01-foundations
-code .
-```
-
-### In VS Code Terminal 1: Start Kafka (kafka)
-
-For full instructions see
-[**start kafka**](https://applied-python.github.io/kafka/start-kafka/).
-
-If any command fails,
-repeat the steps at
-[**install kafka**](https://applied-python.github.io/kafka/install-kafka/)
-until starting up is reliable.
-
-Open a new VS Code terminal. Rename it `kafka`.
-If running Windows, specify the terminal type as **wsl** or
-type `wsl`.
-Run the commands one at a time.
-
-Step 1. Verify Java and PATH
-
-```bash
-echo "$JAVA_HOME"
-
-"$JAVA_HOME/bin/java" --version
-```
-
-Step 2. Rebuild ClusterID (as needed)
-
-```bash
-cd ~/kafka
-
-rm -rf /tmp/kraft-combined-logs
-
-KAFKA_CLUSTER_ID="$(bin/kafka-storage.sh random-uuid)"
-
-echo "Cluster ID: $KAFKA_CLUSTER_ID"
-
-bin/kafka-storage.sh format --standalone -t "$KAFKA_CLUSTER_ID" -c config/server.properties
-```
-
-Step 3. Start kafka server (keep running)
-
-```bash
-cd ~/kafka
-
-bin/kafka-server-start.sh config/server.properties
-```
-
-### In VS Code terminal 2: Create Topic (topics)
-
-For full instructions see
-[**create topic**](https://applied-python.github.io/kafka/create-topic/).
-
-The topic name must match the name defined in your
-`.env` file (copy `.env.example` to `.env`).
-
-Open another VS Code terminal. Rename it `topics`.
-If running Windows, specify the terminal type as **wsl** or
-type `wsl`.
-Run the commands one at a time.
-
-```bash
-cd ~/kafka
-
-bin/kafka-topics.sh --create \
-  --bootstrap-server localhost:9092 \
-  --partitions 1 \
-  --replication-factor 1 \
-  --topic streaming-01-foundations-case
-```
-
-### In VS Code Terminal 3: Run Project and Producer (producer)
-
-Open another VS Code terminal. Rename it `producer`.
-If running Windows, use **PowerShell**.
-Run the commands one at a time.
-
-```shell
-# reset uv cache only after suspected cache corruption or strange dependency errors
-# uv cache clean
-
-uv self update
-uv python install
-uv sync
-
-uvx prek install --force
-git add .
-uvx prek run --all-files
-# repeat if changes were made (try the UP ARROW)
-git add .
-uvx prek run --all-files
-
-# run the producer (produces messages)
-uv run python -m streaming.producer_case
-
-# do chores
-uv run ruff format .
-uv run ruff check . --fix
-uv run ty check
-uv run python -m pytest
-uv run python -m zensical build
-
-# save progress
-git add -A
-git commit -m "your message here"
-
-# repeat if changes were made (try the UP ARROW)
-git add -A
-git commit -m "your message here"
-
-git push -u origin main
-```
-
-### In VS Code Terminal 4: Run Consumer (consumer)
-
-Open another VS Code terminal. Rename it `consumer`.
-If running Windows, use **PowerShell**.
-Run the commands one at a time.
-Verify Kafka is reachable, then start the consumer.
-
-```shell
-clear
-uv run python -m streaming.consumer_case
-```
-
-</details>
 
 ## Notes
 
@@ -273,12 +155,12 @@ Press `Ctrl+c` (both keys together) or `Ctrl+Z` then `Enter` on Windows.
 
 ## Missing .env?
 
-See [create topic](https://applied-python.github.io/kafka/create-topic/)
+See [create topic](https://professional-analytics.github.io/kafka/create-topic/)
 for why we must copy `.env.example` to `.env`.
 
 ## Many Terminals
 
-See [many terminals](https://applied-python.github.io/kafka/many-terminals/)
+See [many terminals](https://professional-analytics.github.io/kafka/many-terminals/)
 for how we name our terminals (and if Windows, how we get the different types).
 You can split terminals shown below, or just click between them as you like.
 

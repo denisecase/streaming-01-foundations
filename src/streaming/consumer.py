@@ -1,4 +1,4 @@
-"""src/streaming/consumer_case.py - Local consumer example.
+"""src/streaming/consumer.py - Local consumer example.
 
 Reads messages from a local simulated topic file
 and writes consumed records to a local output file one message at a time.
@@ -14,7 +14,7 @@ Date: 2026-05
 
 Terminal command to run this file from the root project folder:
 
-    uv run python -m streaming.consumer_case
+    uv run python -m streaming.consumer
 
 OBS:
   Don't edit this file - it should remain a working example.
@@ -29,8 +29,8 @@ import time
 from typing import Any, Final
 
 from datafun_streaming.io.io_utils import append_csv_row, read_csv_rows
-from datafun_toolkit.logger import get_logger, log_header, log_path
 from dotenv import load_dotenv
+from privacy_logger.logger import get_logger, log_header, log_path
 
 from streaming.core.utils import log_env_vars
 
